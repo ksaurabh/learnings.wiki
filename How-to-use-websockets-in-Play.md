@@ -2,15 +2,27 @@
 
 ### Client Side API
 * Connection
-** Open
-** Close
+  * Open
+  * Close
 * Send Data
-** send(message)
+  * send(message)
 * Reception Callbacks
-** onOpen
-** onClosed
-** onMessage(message)
-** onError(error)
+  * onOpen
+  * onClosed
+  * onMessage(message)
+  * onError(error)
+
+### Websockets in Play!
+
+    using[A](f: (RequestHeader) ⇒ (Iteratee[A, _], Enumerator[A]))
+    
+    def index = WebSocket.using[String] { request =>
+      val in = Iteratee.foreach[String](chunk => println(chunk))
+      val out = Enumerator("Hello!")
+      (in, out)
+    }
+
+
 
 ## How do I test an end point that returns a web socket?
 
@@ -20,3 +32,4 @@
 
 ## References
 * http://www.slideshare.net/FabioTiriticco/websocket-wiith-scala-and-play-framework
+***
